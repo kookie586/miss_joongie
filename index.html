@@ -196,7 +196,7 @@ $('shownBio').textContent = getSavedBio();
 $('avatar').src = localStorage.getItem('mj_avatar') || '';
 
 $('photo').onchange = () => {
-  const file = $('photo').files;
+  const file = $('photo').files[0];
   if (!file) return;
   if (file.size > 1000000) { alert('Choisis une image de moins de 1 Mo.'); return; }
   const reader = new FileReader();
@@ -214,7 +214,8 @@ async function loadPosts() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    $('feed').textContent = 'Erreur de chargement.';
+    $('feed').textContent = 'Erreur : ' + error.message;
+    $('homeVideos').textContent = 'Erreur de chargement.';
     return;
   }
 
@@ -234,16 +235,15 @@ async function loadPosts() {
 
       const top = document.createElement('div');
       top.className = 'post-header';
-      top.innerHTML = `<span class="post-author">💜 ${p.pseudo || 'Anonyme'}</span>`;
+      const authorSpan = document.createElement('span');
+      authorSpan.className = 'post-author';
+      authorSpan.textContent = '💜 ' + (p.pseudo || 'Anonyme');
+      top.append(authorSpan);
 
       const vid = document.createElement('video');
       vid.src = p.video_url;
       vid.controls = true;
       vid.playsInline = true;
       vid.preload = 'metadata';
-
-      const caption = document.createElement('p');
-      caption.style.margin = '8px 0 0 0';
-      caption.textContent = (p.message || '').replace('📌 ', '');
 
   
