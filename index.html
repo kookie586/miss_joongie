@@ -1,147 +1,251 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miss_Joongie 💜</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d1c;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:linear-gradient(130deg,#67458d,#211831)}
-h1{color:#eadcff;font-size:32px}
-nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;padding:16px;background:#211a32}
-a{color:#e5d7ff;text-decoration:none}
-main{max-width:750px;margin:auto;padding:16px}
-section{background:#211a32;border:1px solid #55436e;border-radius:18px;padding:20px;margin:18px 0}
+body{margin:0;background:#100d1c;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px;background:linear-gradient(130deg,#67458d,#211831)}
+header h1{margin:0;color:#eadcff;font-size:32px}
+header p{color:#d7c9ed}
+nav{display:grid;grid-template-columns:repeat(4,1fr);background:#211831;position:sticky;top:0;z-index:5}
+nav button{background:transparent;color:#d9c9ed;border:0;border-radius:0;padding:15px 3px;font-size:13px}
+nav button.active{background:#493462;color:white;border-bottom:3px solid #d8c2ff}
+main{max-width:760px;margin:auto;padding:16px}
+.page{display:none}
+.page.active{display:block}
+section,.panel{background:#211a32;border:1px solid #55436e;border-radius:18px;padding:20px;margin:15px 0}
 h2{color:#e1ceff}
-button{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:11px 16px;font-weight:bold;margin:5px}
-input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #806c9c;background:#171326;color:white;margin:7px 0}
-textarea{min-height:75px}
-#avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#55436e}
-.post{padding:15px;background:#342849;border-radius:12px;margin:12px 0}
-.day{background:#342849;padding:18px;border-radius:12px;text-align:center;cursor:pointer}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-small{color:#c7b9d8}
+button.action{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:12px 17px;font-weight:bold;margin:5px 0}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #806c9c;background:#171326;color:white;margin:8px 0}
+textarea{min-height:80px}
+#avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;background:#493462}
+.post{background:#342849;padding:16px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.day{background:#342849;color:white;border:1px solid #806c9c;border-radius:12px;padding:18px 3px}
+.day:disabled{opacity:.45}
+.hero{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#57417e,#29213d);border-radius:18px}
+small,.muted{color:#c7b9d8}
+footer{text-align:center;padding:25px;color:#bbaed0}
 </style>
 </head>
 <body>
 <header>
 <h1>❄️ Miss_Joongie ❄️</h1>
-<p>My K-pop universe 💜</p>
+<p>MY K-POP UNIVERSE 💜</p>
 </header>
 <nav>
-<a href="#profil">Profil</a>
-<a href="#posts">Publications</a>
-<a href="#videos">Vidéos</a>
-<a href="#calendar">Calendrier</a>
+<button class="active" data-page="home">🏠<br>Accueil</button>
+<button data-page="profile">👤<br>Profil</button>
+<button data-page="calendar">🎄<br>Calendrier</button>
+<button data-page="channel">🌷<br>Ma chaîne</button>
 </nav>
 <main>
-<section id="profil">
-<h2>💜 Mon profil</h2>
+
+<div class="page active" id="home">
+<div class="hero">
+<h2>Welcome to my world 💜</h2>
+<p>Ton univers K-pop commence ici !</p>
+</div>
+<section>
+<h2>✨ Actualités</h2>
+<p class="muted">Les dernières publications de la communauté apparaîtront ici.</p>
+<div id="feed"></div>
+</section>
+<section>
+<h2>🎬 Vidéos</h2>
+<div id="homeVideos"></div>
+</section>
+</div>
+
+<div class="page" id="profile">
+<section>
+<h2>👤 Mon profil</h2>
 <img id="avatar" alt="Photo de profil">
 <h3 id="shownName">Miss_Joongie</h3>
 <p id="shownBio">Welcome to my K-pop world ✨</p>
-<label>Changer ma photo</label>
+<label>Photo de profil</label>
 <input type="file" id="photo" accept="image/*">
-<label>Mon pseudo</label>
-<input id="name" value="Miss_Joongie" maxlength="30">
-<label>Ma bio</label>
+<label>Pseudo</label>
+<input id="name" maxlength="30" value="Miss_Joongie">
+<label>Biographie</label>
 <textarea id="bio">Welcome to my K-pop world ✨</textarea>
-<button onclick="saveProfile()">Enregistrer mon profil</button>
+<button class="action" onclick="saveProfile()">Enregistrer le profil</button>
 </section>
-
-<section id="posts">
-<h2>📝 Créer une publication</h2>
-<input id="postTitle" placeholder="Titre de la publication">
-<textarea id="postText" placeholder="Quoi de neuf ?"></textarea>
-<button onclick="addPost()">Publier</button>
-<div id="feed"></div>
+<section>
+<h2>📝 Mes publications</h2>
+<input id="postTitle" placeholder="Titre">
+<textarea id="postText" placeholder="Écris ta publication..."></textarea>
+<button class="action" onclick="addPost()">Publier</button>
+<div id="myPosts"></div>
 </section>
+</div>
 
-<section id="videos">
-<h2>🎬 Mes vidéos</h2>
-<p>Ajoute ici tes vidéos préférées à présenter.</p>
-<input id="videoUrl" placeholder="Lien de ta vidéo">
-<button onclick="addVideo()">Ajouter le lien</button>
-<div id="videoList"></div>
-</section>
-
-<section id="calendar">
+<div class="page" id="calendar">
+<div class="hero">
 <h2>🎄 Calendrier de l'Avent</h2>
-<p>24 surprises à découvrir !</p>
-<div class="days" id="days"></div>
+<p>24 jours de surprises K-pop !</p>
+</div>
+<section><div class="days" id="days"></div></section>
+<section>
+<h2>🎁 Ta surprise</h2>
+<div id="surprise">Choisis une case du calendrier !</div>
 </section>
-</main>
-<footer style="text-align:center;padding:25px;color:#c7b9d8">Made with 💜 · Miss_Joongie</footer>
+</div>
 
+<div class="page" id="channel">
+<div class="hero">
+<h2>🌷 Miss_Joongie</h2>
+<p>Bienvenue sur ma chaîne officielle !</p>
+</div>
+<section>
+<h2>💜 À propos de moi</h2>
+<p>Bienvenue dans mon univers ! Ici, je partage ma passion pour la K-pop, mes edits et mes découvertes.</p>
+<p>Mes univers : BTS · ATEEZ · LE SSERAFIM · aespa</p>
+</section>
+<section>
+<h2>🎬 Retrouve mes vidéos</h2>
+<p>Découvre mes créations et mes edits.</p>
+<a href="https://www.capcut.com/" target="_blank" rel="noopener" style="color:#e5d7ff">Ma communauté CapCut ↗</a>
+<div id="channelVideos"></div>
+</section>
+</div>
+
+</main>
+<footer>Made with 💜 · Miss_Joongie · 2026</footer>
 <script>
-const get=(key, fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
-let posts=get('mj_posts',[]);
-let videos=get('mj_videos',[]);
+const $=id=>document.getElementById(id);
+function read(key,fallback){
+try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+let posts=read('mj_posts',[]);
+let videos=read('mj_videos',[]);
+const surprises=[
+"Bienvenue en décembre ! 💜",
+"Une petite surprise ATEEZ ✨",
+"Un quiz K-pop arrive ! 🎤",
+"Une surprise BTS 💜",
+"Journée LE SSERAFIM 🌷",
+"Une devinette musicale 🎵",
+"Une surprise mystère 🎁",
+"Spécial aespa ✨",
+"Une journée pleine de musique 🎧",
+"Un petit défi K-pop 💜",
+"Surprise du jour !",
+"Un moment musical 🎶",
+"Une surprise pour les fans !",
+"Quiz surprise 🌷",
+"Une découverte K-pop ✨",
+"Un cadeau mystère 🎁",
+"Spécial Atiny !",
+"Spécial ARMY !",
+"Une surprise violette 💜",
+"Une surprise musicale 🎤",
+"Encore quelques jours !",
+"Une surprise d'hiver ❄️",
+"Presque Noël ! 🎄",
+"Joyeux Noël ! 💜"
+];
+
+document.querySelectorAll('nav button').forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+button.classList.add('active');
+$(button.dataset.page).classList.add('active');
+window.scrollTo(0,0);
+};
+});
 
 function saveProfile(){
-localStorage.setItem('mj_name',name.value);
-localStorage.setItem('mj_bio',bio.value);
-shownName.textContent=name.value;
-shownBio.textContent=bio.value;
-alert('Profil enregistré 💜');
+localStorage.setItem('mj_name',$('name').value);
+localStorage.setItem('mj_bio',$('bio').value);
+$('shownName').textContent=$('name').value;
+$('shownBio').textContent=$('bio').value;
+alert('Profil enregistré sur cet appareil 💜');
 }
-name.value=localStorage.getItem('mj_name')||'Miss_Joongie';
-bio.value=localStorage.getItem('mj_bio')||'Welcome to my K-pop world ✨';
-shownName.textContent=name.value;
-shownBio.textContent=bio.value;
-photo.onchange=()=>{
-const file=photo.files[0];
+$('name').value=localStorage.getItem('mj_name')||'Miss_Joongie';
+$('bio').value=localStorage.getItem('mj_bio')||'Welcome to my K-pop world ✨';
+$('shownName').textContent=$('name').value;
+$('shownBio').textContent=$('bio').value;
+$('avatar').src=localStorage.getItem('mj_avatar')||'';
+$('photo').onchange=()=>{
+const file=$('photo').files[0];
 if(!file)return;
+if(file.size>1000000){alert('Choisis une image de moins de 1 Mo.');return}
 const reader=new FileReader();
-reader.onload=()=>{localStorage.setItem('mj_avatar',reader.result);avatar.src=reader.result};
+reader.onload=()=>{
+localStorage.setItem('mj_avatar',reader.result);
+$('avatar').src=reader.result;
+};
 reader.readAsDataURL(file);
 };
-avatar.src=localStorage.getItem('mj_avatar')||'';
 
 function renderPosts(){
-feed.innerHTML='';
+$('myPosts').innerHTML='';
+$('feed').innerHTML='';
 posts.forEach((p,i)=>{
-const el=document.createElement('div');
-el.className='post';
-const h=document.createElement('h3');h.textContent=p.title;
-const t=document.createElement('p');t.textContent=p.text;
-const del=document.createElement('button');del.textContent='Supprimer';
-del.onclick=()=>{posts.splice(i,1);localStorage.setItem('mj_posts',JSON.stringify(posts));renderPosts()};
-el.append(h,t,del);feed.append(el);
+const card=document.createElement('article');
+card.className='post';
+const title=document.createElement('h3');
+title.textContent=p.title||'Publication';
+const body=document.createElement('p');
+body.textContent=p.text;
+const del=document.createElement('button');
+del.className='action';del.textContent='Supprimer';
+del.onclick=()=>{
+posts.splice(i,1);
+localStorage.setItem('mj_posts',JSON.stringify(posts));
+renderPosts();
+};
+card.append(title,body,del);
+$('myPosts').append(card);
+const copy=card.cloneNode(true);
+copy.querySelector('button').remove();
+$('feed').append(copy);
 });
+if(!posts.length)$('feed').textContent='Pas encore de publication.';
 }
 function addPost(){
-if(!postText.value.trim())return alert('Écris quelque chose !');
-posts.unshift({title:postTitle.value,text:postText.value});
+if(!$('postText').value.trim()){alert('Écris quelque chose !');return}
+posts.unshift({title:$('postTitle').value,text:$('postText').value});
 localStorage.setItem('mj_posts',JSON.stringify(posts));
-postTitle.value='';postText.value='';renderPosts();
+$('postTitle').value='';$('postText').value='';
+renderPosts();
 }
 function renderVideos(){
-videoList.innerHTML='';
-videos.forEach((v,i)=>{
-const el=document.createElement('div');el.className='post';
-const a=document.createElement('a');a.href=v;a.textContent='▶ Voir la vidéo';a.target='_blank';a.rel='noopener';
-const b=document.createElement('button');b.textContent='Supprimer';
-b.onclick=()=>{videos.splice(i,1);localStorage.setItem('mj_videos',JSON.stringify(videos));renderVideos()};
-el.append(a,b);videoList.append(el);
+['homeVideos','channelVideos'].forEach(id=>{
+$(id).innerHTML='';
+videos.forEach((url,i)=>{
+const card=document.createElement('div');
+card.className='post';
+const link=document.createElement('a');
+link.href=url;link.target='_blank';link.rel='noopener';
+link.textContent='▶ Voir ma vidéo';
+link.style.color='#e5d7ff';
+card.append(link);
+$(id).append(card);
 });
-}
-function addVideo(){
-const url=videoUrl.value.trim();
-if(!/^https:\/\/\S+/.test(url))return alert('Entre un lien HTTPS valide.');
-videos.unshift(url);localStorage.setItem('mj_videos',JSON.stringify(videos));videoUrl.value='';renderVideos();
+if(!videos.length)$(id).textContent='Les vidéos seront ajoutées ici.';
+});
 }
 renderPosts();renderVideos();
 
 for(let i=1;i<=24;i++){
-const d=document.createElement('button');
-d.className='day';d.textContent='🎁 '+i;
-d.onclick=()=>alert('La surprise du jour '+i+' arrive bientôt ! 💜');
-days.append(d);
+const day=document.createElement('button');
+day.className='day';
+day.textContent='🎁 '+i;
+day.disabled=i>30;
+day.onclick=()=>{
+$('surprise').textContent=surprises[i-1];
+};
+$('days').append(day);
 }
 </script>
 </body>
-</html>
-
+  </html>
+  
