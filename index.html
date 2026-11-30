@@ -3,70 +3,145 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miss_Joongie ❄️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miss_Joongie 💜</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d1c;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 18px;text-align:center;background:linear-gradient(135deg,#38245c,#171326)}
-h1{font-size:35px;color:#e3d3ff;margin:12px}
-header p{color:#d7c9ed}
-nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px;background:#211a32}
+body{margin:0;background:#100d1c;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:linear-gradient(130deg,#67458d,#211831)}
+h1{color:#eadcff;font-size:32px}
+nav{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;padding:16px;background:#211a32}
 a{color:#e5d7ff;text-decoration:none}
-main{max-width:850px;margin:auto;padding:20px}
-.hero{padding:35px 20px;text-align:center;background:linear-gradient(135deg,#57417e,#29213d);border-radius:22px}
-.hero h2{font-size:27px}
-button{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:12px 20px;font-weight:bold}
-section{margin-top:25px;padding:22px;background:#211a32;border:1px solid #55436e;border-radius:18px}
+main{max-width:750px;margin:auto;padding:16px}
+section{background:#211a32;border:1px solid #55436e;border-radius:18px;padding:20px;margin:18px 0}
 h2{color:#e1ceff}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:#342849;padding:20px;border-radius:13px;text-align:center}
-footer{text-align:center;padding:30px;color:#bbaed0}
-@media(max-width:450px){.cards{grid-template-columns:1fr}}
+button{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:11px 16px;font-weight:bold;margin:5px}
+input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #806c9c;background:#171326;color:white;margin:7px 0}
+textarea{min-height:75px}
+#avatar{width:90px;height:90px;border-radius:50%;object-fit:cover;background:#55436e}
+.post{padding:15px;background:#342849;border-radius:12px;margin:12px 0}
+.day{background:#342849;padding:18px;border-radius:12px;text-align:center;cursor:pointer}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+small{color:#c7b9d8}
 </style>
 </head>
 <body>
 <header>
 <h1>❄️ Miss_Joongie ❄️</h1>
-<p>My K-pop universe · Videos · Posts · Community</p>
+<p>My K-pop universe 💜</p>
 </header>
 <nav>
-<a href="#home">Accueil</a>
-<a href="#videos">Vidéos</a>
+<a href="#profil">Profil</a>
 <a href="#posts">Publications</a>
+<a href="#videos">Vidéos</a>
 <a href="#calendar">Calendrier</a>
 </nav>
 <main>
-<div class="hero" id="home">
-<h2>Welcome to my world 💜</h2>
-<p>Bienvenue dans l'univers de Miss_Joongie !</p>
-<p>K-pop, créativité et surprises t'attendent ici.</p>
-<button onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})">Découvrir 🎁</button>
-</div>
+<section id="profil">
+<h2>💜 Mon profil</h2>
+<img id="avatar" alt="Photo de profil">
+<h3 id="shownName">Miss_Joongie</h3>
+<p id="shownBio">Welcome to my K-pop world ✨</p>
+<label>Changer ma photo</label>
+<input type="file" id="photo" accept="image/*">
+<label>Mon pseudo</label>
+<input id="name" value="Miss_Joongie" maxlength="30">
+<label>Ma bio</label>
+<textarea id="bio">Welcome to my K-pop world ✨</textarea>
+<button onclick="saveProfile()">Enregistrer mon profil</button>
+</section>
+
+<section id="posts">
+<h2>📝 Créer une publication</h2>
+<input id="postTitle" placeholder="Titre de la publication">
+<textarea id="postText" placeholder="Quoi de neuf ?"></textarea>
+<button onclick="addPost()">Publier</button>
+<div id="feed"></div>
+</section>
+
 <section id="videos">
 <h2>🎬 Mes vidéos</h2>
-<p>Retrouve ici les vidéos de Miss_Joongie !</p>
+<p>Ajoute ici tes vidéos préférées à présenter.</p>
+<input id="videoUrl" placeholder="Lien de ta vidéo">
+<button onclick="addVideo()">Ajouter le lien</button>
+<div id="videoList"></div>
 </section>
-<section id="posts">
-<h2>💌 Publications</h2>
-<p>Les nouveautés et les actualités du compte.</p>
-</section>
+
 <section id="calendar">
 <h2>🎄 Calendrier de l'Avent</h2>
-<p>24 petites surprises à découvrir !</p>
-<div class="cards" id="days"></div>
+<p>24 surprises à découvrir !</p>
+<div class="days" id="days"></div>
 </section>
 </main>
-<footer>Made with 💜 · Miss_Joongie © 2026</footer>
+<footer style="text-align:center;padding:25px;color:#c7b9d8">Made with 💜 · Miss_Joongie</footer>
+
 <script>
-const days=document.getElementById('days');
+const get=(key, fallback)=>JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));
+let posts=get('mj_posts',[]);
+let videos=get('mj_videos',[]);
+
+function saveProfile(){
+localStorage.setItem('mj_name',name.value);
+localStorage.setItem('mj_bio',bio.value);
+shownName.textContent=name.value;
+shownBio.textContent=bio.value;
+alert('Profil enregistré 💜');
+}
+name.value=localStorage.getItem('mj_name')||'Miss_Joongie';
+bio.value=localStorage.getItem('mj_bio')||'Welcome to my K-pop world ✨';
+shownName.textContent=name.value;
+shownBio.textContent=bio.value;
+photo.onchange=()=>{
+const file=photo.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{localStorage.setItem('mj_avatar',reader.result);avatar.src=reader.result};
+reader.readAsDataURL(file);
+};
+avatar.src=localStorage.getItem('mj_avatar')||'';
+
+function renderPosts(){
+feed.innerHTML='';
+posts.forEach((p,i)=>{
+const el=document.createElement('div');
+el.className='post';
+const h=document.createElement('h3');h.textContent=p.title;
+const t=document.createElement('p');t.textContent=p.text;
+const del=document.createElement('button');del.textContent='Supprimer';
+del.onclick=()=>{posts.splice(i,1);localStorage.setItem('mj_posts',JSON.stringify(posts));renderPosts()};
+el.append(h,t,del);feed.append(el);
+});
+}
+function addPost(){
+if(!postText.value.trim())return alert('Écris quelque chose !');
+posts.unshift({title:postTitle.value,text:postText.value});
+localStorage.setItem('mj_posts',JSON.stringify(posts));
+postTitle.value='';postText.value='';renderPosts();
+}
+function renderVideos(){
+videoList.innerHTML='';
+videos.forEach((v,i)=>{
+const el=document.createElement('div');el.className='post';
+const a=document.createElement('a');a.href=v;a.textContent='▶ Voir la vidéo';a.target='_blank';a.rel='noopener';
+const b=document.createElement('button');b.textContent='Supprimer';
+b.onclick=()=>{videos.splice(i,1);localStorage.setItem('mj_videos',JSON.stringify(videos));renderVideos()};
+el.append(a,b);videoList.append(el);
+});
+}
+function addVideo(){
+const url=videoUrl.value.trim();
+if(!/^https:\/\/\S+/.test(url))return alert('Entre un lien HTTPS valide.');
+videos.unshift(url);localStorage.setItem('mj_videos',JSON.stringify(videos));videoUrl.value='';renderVideos();
+}
+renderPosts();renderVideos();
+
 for(let i=1;i<=24;i++){
-const item=document.createElement('div');
-item.className='card';
-item.textContent='🎁 Jour '+i;
-item.onclick=()=>alert('Surprise du jour '+i+' bientôt disponible ! 💜');
-days.appendChild(item);
+const d=document.createElement('button');
+d.className='day';d.textContent='🎁 '+i;
+d.onclick=()=>alert('La surprise du jour '+i+' arrive bientôt ! 💜');
+days.append(d);
 }
 </script>
 </body>
 </html>
+
