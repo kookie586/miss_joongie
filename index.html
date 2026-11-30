@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miss_Joongie ❄️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d1c;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 18px;text-align:center;background:linear-gradient(135deg,#38245c,#171326)}
+h1{font-size:35px;color:#e3d3ff;margin:12px}
+header p{color:#d7c9ed}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px;background:#211a32}
+a{color:#e5d7ff;text-decoration:none}
+main{max-width:850px;margin:auto;padding:20px}
+.hero{padding:35px 20px;text-align:center;background:linear-gradient(135deg,#57417e,#29213d);border-radius:22px}
+.hero h2{font-size:27px}
+button{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:12px 20px;font-weight:bold}
+section{margin-top:25px;padding:22px;background:#211a32;border:1px solid #55436e;border-radius:18px}
+h2{color:#e1ceff}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#342849;padding:20px;border-radius:13px;text-align:center}
+footer{text-align:center;padding:30px;color:#bbaed0}
+@media(max-width:450px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>❄️ Miss_Joongie ❄️</h1>
+<p>My K-pop universe · Videos · Posts · Community</p>
+</header>
+<nav>
+<a href="#home">Accueil</a>
+<a href="#videos">Vidéos</a>
+<a href="#posts">Publications</a>
+<a href="#calendar">Calendrier</a>
+</nav>
+<main>
+<div class="hero" id="home">
+<h2>Welcome to my world 💜</h2>
+<p>Bienvenue dans l'univers de Miss_Joongie !</p>
+<p>K-pop, créativité et surprises t'attendent ici.</p>
+<button onclick="document.getElementById('calendar').scrollIntoView({behavior:'smooth'})">Découvrir 🎁</button>
+</div>
+<section id="videos">
+<h2>🎬 Mes vidéos</h2>
+<p>Retrouve ici les vidéos de Miss_Joongie !</p>
+</section>
+<section id="posts">
+<h2>💌 Publications</h2>
+<p>Les nouveautés et les actualités du compte.</p>
+</section>
+<section id="calendar">
+<h2>🎄 Calendrier de l'Avent</h2>
+<p>24 petites surprises à découvrir !</p>
+<div class="cards" id="days"></div>
+</section>
+</main>
+<footer>Made with 💜 · Miss_Joongie © 2026</footer>
+<script>
+const days=document.getElementById('days');
+for(let i=1;i<=24;i++){
+const item=document.createElement('div');
+item.className='card';
+item.textContent='🎁 Jour '+i;
+item.onclick=()=>alert('Surprise du jour '+i+' bientôt disponible ! 💜');
+days.appendChild(item);
+}
+</script>
+</body>
+</html>
