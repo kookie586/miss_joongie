@@ -1,11 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Miss_Joongie 💜</title>
+<script src="https://jsdelivr.net"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#100d1c;color:#fff;font-family:Arial,sans-serif}
@@ -13,20 +13,25 @@ header{text-align:center;padding:25px 10px;background:linear-gradient(130deg,#67
 header h1{margin:0;color:#eadcff;font-size:32px}
 header p{color:#d7c9ed}
 nav{display:grid;grid-template-columns:repeat(4,1fr);background:#211831;position:sticky;top:0;z-index:5}
-nav button{background:transparent;color:#d9c9ed;border:0;border-radius:0;padding:15px 3px;font-size:13px}
+nav button{background:transparent;color:#d9c9ed;border:0;border-radius:0;padding:15px 3px;font-size:13px;cursor:pointer}
 nav button.active{background:#493462;color:white;border-bottom:3px solid #d8c2ff}
 main{max-width:760px;margin:auto;padding:16px}
 .page{display:none}
 .page.active{display:block}
 section,.panel{background:#211a32;border:1px solid #55436e;border-radius:18px;padding:20px;margin:15px 0}
 h2{color:#e1ceff}
-button.action{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:12px 17px;font-weight:bold;margin:5px 0}
+button.action{background:#d8c2ff;color:#24163b;border:0;border-radius:20px;padding:12px 17px;font-weight:bold;margin:5px 0;cursor:pointer}
 input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #806c9c;background:#171326;color:white;margin:8px 0}
 textarea{min-height:80px}
 #avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;background:#493462}
-.post{background:#342849;padding:16px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}
+#feed{max-height:520px;overflow-y:auto;padding-right:4px}
+.post{background:#342849;padding:16px;border-radius:13px;margin:12px 0;overflow-wrap:anywhere;border:1px solid #55436e}
+.post-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.post-author{font-weight:bold;color:#e1ceff;font-size:15px}
+.post-date{font-size:11px;color:#c7b9d8}
+.post-title{margin:4px 0 8px 0;font-size:17px;color:#fff}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.day{background:#342849;color:white;border:1px solid #806c9c;border-radius:12px;padding:18px 3px}
+.day{background:#342849;color:white;border:1px solid #806c9c;border-radius:12px;padding:18px 3px;cursor:pointer}
 .day:disabled{opacity:.45}
 .hero{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#57417e,#29213d);border-radius:18px}
 small,.muted{color:#c7b9d8}
@@ -51,11 +56,20 @@ footer{text-align:center;padding:25px;color:#bbaed0}
 <h2>Welcome to my world 💜</h2>
 <p>Ton univers K-pop commence ici !</p>
 </div>
+
 <section>
-<h2>✨ Actualités</h2>
-<p class="muted">Les dernières publications de la communauté apparaîtront ici.</p>
-<div id="feed"></div>
+<h2>✍️ Publier un message</h2>
+<input id="quickTitle" placeholder="Titre (optionnel)">
+<textarea id="quickText" placeholder="Écris un message pour la communauté..."></textarea>
+<button class="action" onclick="addPost('quickTitle','quickText')">Envoyer 💜</button>
 </section>
+
+<section>
+<h2>✨ Actualités en direct</h2>
+<p class="muted">Scrolle pour voir tous les messages de la communauté !</p>
+<div id="feed">Chargement des messages...</div>
+</section>
+
 <section>
 <h2>🎬 Vidéos</h2>
 <div id="homeVideos"></div>
@@ -70,18 +84,18 @@ footer{text-align:center;padding:25px;color:#bbaed0}
 <p id="shownBio">Welcome to my K-pop world ✨</p>
 <label>Photo de profil</label>
 <input type="file" id="photo" accept="image/*">
-<label>Pseudo</label>
+<label>Pseudo (affiché sur tes messages)</label>
 <input id="name" maxlength="30" value="Miss_Joongie">
 <label>Biographie</label>
 <textarea id="bio">Welcome to my K-pop world ✨</textarea>
 <button class="action" onclick="saveProfile()">Enregistrer le profil</button>
 </section>
+
 <section>
-<h2>📝 Mes publications</h2>
+<h2>📝 Publier depuis mon profil</h2>
 <input id="postTitle" placeholder="Titre">
 <textarea id="postText" placeholder="Écris ta publication..."></textarea>
-<button class="action" onclick="addPost()">Publier</button>
-<div id="myPosts"></div>
+<button class="action" onclick="addPost('postTitle','postText')">Publier</button>
 </section>
 </div>
 
@@ -110,7 +124,7 @@ footer{text-align:center;padding:25px;color:#bbaed0}
 <section>
 <h2>🎬 Retrouve mes vidéos</h2>
 <p>Découvre mes créations et mes edits.</p>
-<a href="https://www.capcut.com/" target="_blank" rel="noopener" style="color:#e5d7ff">Ma communauté CapCut ↗</a>
+<p><a href="https://www.capcut.com/" target="_blank" rel="noopener" style="color:#e5d7ff">Ma communauté CapCut ↗</a></p>
 <div id="channelVideos"></div>
 </section>
 </div>
@@ -118,134 +132,141 @@ footer{text-align:center;padding:25px;color:#bbaed0}
 </main>
 <footer>Made with 💜 · Miss_Joongie · 2026</footer>
 <script>
-const $=id=>document.getElementById(id);
-function read(key,fallback){
-try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+const SUPABASE_URL = 'https://supabase.co';
+const SUPABASE_KEY = 'sb_publishable_iixPWP13DY2wrA6AmvMnPg_JjEvuOsc';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
 }
-let posts=read('mj_posts',[]);
-let videos=read('mj_videos',[]);
-const surprises=[
-"Bienvenue en décembre ! 💜",
-"Une petite surprise ATEEZ ✨",
-"Un quiz K-pop arrive ! 🎤",
-"Une surprise BTS 💜",
-"Journée LE SSERAFIM 🌷",
-"Une devinette musicale 🎵",
-"Une surprise mystère 🎁",
-"Spécial aespa ✨",
-"Une journée pleine de musique 🎧",
-"Un petit défi K-pop 💜",
-"Surprise du jour !",
-"Un moment musical 🎶",
-"Une surprise pour les fans !",
-"Quiz surprise 🌷",
-"Une découverte K-pop ✨",
-"Un cadeau mystère 🎁",
-"Spécial Atiny !",
-"Spécial ARMY !",
-"Une surprise violette 💜",
-"Une surprise musicale 🎤",
-"Encore quelques jours !",
-"Une surprise d'hiver ❄️",
-"Presque Noël ! 🎄",
-"Joyeux Noël ! 💜"
+let videos = read('mj_videos', []);
+const surprises = [
+  "Bienvenue en décembre ! 💜", "Une petite surprise ATEEZ ✨", "Un quiz K-pop arrive ! 🎤",
+  "Une surprise BTS 💜", "Journée LE SSERAFIM 🌷", "Une devinette musicale 🎵",
+  "Une surprise mystère 🎁", "Spécial aespa ✨", "Une journée pleine de musique 🎧",
+  "Un petit défi K-pop 💜", "Surprise du jour !", "Un moment musical 🎶",
+  "Une surprise pour les fans !", "Quiz surprise 🌷", "Une découverte K-pop ✨",
+  "Un cadeau mystère 🎁", "Spécial Atiny !", "Spécial ARMY !",
+  "Une surprise violette 💜", "Une surprise musicale 🎤", "Encore quelques jours !",
+  "Une surprise d'hiver ❄️", "Presque Noël ! 🎄", "Joyeux Noël ! 💜"
 ];
 
-document.querySelectorAll('nav button').forEach(button=>{
-button.onclick=()=>{
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-button.classList.add('active');
-$(button.dataset.page).classList.add('active');
-window.scrollTo(0,0);
-};
+document.querySelectorAll('nav button').forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    button.classList.add('active');
+    $(button.dataset.page).classList.add('active');
+    window.scrollTo(0, 0);
+  };
 });
 
-function saveProfile(){
-localStorage.setItem('mj_name',$('name').value);
-localStorage.setItem('mj_bio',$('bio').value);
-$('shownName').textContent=$('name').value;
-$('shownBio').textContent=$('bio').value;
-alert('Profil enregistré sur cet appareil 💜');
+function getSavedName() {
+  const n = localStorage.getItem('mj_name');
+  return (n && n !== 'undefined' && n.trim() !== '') ? n.trim() : 'Miss_Joongie';
 }
-$('name').value=localStorage.getItem('mj_name')||'Miss_Joongie';
-$('bio').value=localStorage.getItem('mj_bio')||'Welcome to my K-pop world ✨';
-$('shownName').textContent=$('name').value;
-$('shownBio').textContent=$('bio').value;
-$('avatar').src=localStorage.getItem('mj_avatar')||'';
-$('photo').onchange=()=>{
-const file=$('photo').files[0];
-if(!file)return;
-if(file.size>1000000){alert('Choisis une image de moins de 1 Mo.');return}
-const reader=new FileReader();
-reader.onload=()=>{
-localStorage.setItem('mj_avatar',reader.result);
-$('avatar').src=reader.result;
-};
-reader.readAsDataURL(file);
+function getSavedBio() {
+  const b = localStorage.getItem('mj_bio');
+  return (b && b !== 'undefined' && b.trim() !== '') ? b : 'Welcome to my K-pop world ✨';
+}
+
+function saveProfile() {
+  const cleanName = $('name').value.trim() || 'Miss_Joongie';
+  const cleanBio = $('bio').value.trim() || 'Welcome to my K-pop world ✨';
+  localStorage.setItem('mj_name', cleanName);
+  localStorage.setItem('mj_bio', cleanBio);
+  $('name').value = cleanName;
+  $('bio').value = cleanBio;
+  $('shownName').textContent = cleanName;
+  $('shownBio').textContent = cleanBio;
+  alert('Profil enregistré 💜');
+}
+
+$('name').value = getSavedName();
+$('bio').value = getSavedBio();
+$('shownName').textContent = getSavedName();
+$('shownBio').textContent = getSavedBio();
+$('avatar').src = localStorage.getItem('mj_avatar') || '';
+
+$('photo').onchange = () => {
+  const file = $('photo').files[0];
+  if (!file) return;
+  if (file.size > 1000000) { alert('Choisis une image de moins de 1 Mo.'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    localStorage.setItem('mj_avatar', reader.result);
+    $('avatar').src = reader.result;
+  };
+  reader.readAsDataURL(file);
 };
 
-function renderPosts(){
-$('myPosts').innerHTML='';
-$('feed').innerHTML='';
-posts.forEach((p,i)=>{
-const card=document.createElement('article');
-card.className='post';
-const title=document.createElement('h3');
-title.textContent=p.title||'Publication';
-const body=document.createElement('p');
-body.textContent=p.text;
-const del=document.createElement('button');
-del.className='action';del.textContent='Supprimer';
-del.onclick=()=>{
-posts.splice(i,1);
-localStorage.setItem('mj_posts',JSON.stringify(posts));
-renderPosts();
-};
-card.append(title,body,del);
-$('myPosts').append(card);
-const copy=card.cloneNode(true);
-copy.querySelector('button').remove();
-$('feed').append(copy);
-});
-if(!posts.length)$('feed').textContent='Pas encore de publication.';
-}
-function addPost(){
-if(!$('postText').value.trim()){alert('Écris quelque chose !');return}
-posts.unshift({title:$('postTitle').value,text:$('postText').value});
-localStorage.setItem('mj_posts',JSON.stringify(posts));
-$('postTitle').value='';$('postText').value='';
-renderPosts();
-}
-function renderVideos(){
-['homeVideos','channelVideos'].forEach(id=>{
-$(id).innerHTML='';
-videos.forEach((url,i)=>{
-const card=document.createElement('div');
-card.className='post';
-const link=document.createElement('a');
-link.href=url;link.target='_blank';link.rel='noopener';
-link.textContent='▶ Voir ma vidéo';
-link.style.color='#e5d7ff';
-card.append(link);
-$(id).append(card);
-});
-if(!videos.length)$(id).textContent='Les vidéos seront ajoutées ici.';
-});
-}
-renderPosts();renderVideos();
+async function loadPosts() {
+  const { data, error } = await db
+    .from('posts')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-for(let i=1;i<=24;i++){
-const day=document.createElement('button');
-day.className='day';
-day.textContent='🎁 '+i;
-day.disabled=i>30;
-day.onclick=()=>{
-$('surprise').textContent=surprises[i-1];
-};
-$('days').append(day);
+  if (error) {
+    $('feed').textContent = 'Erreur de chargement (pense à désactiver RLS sur Supabase !).';
+    return;
+  }
+
+  $('feed').innerHTML = '';
+  if (!data || data.length === 0) {
+    $('feed').textContent = 'Pas encore de publication. Sois le premier à écrire ! 💜';
+    return;
+  }
+
+  data.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'post';
+
+    const header = document.createElement('div');
+    header.className = 'post-header';
+
+    const author = document.createElement('span');
+    author.className = 'post-author';
+    author.textContent = '💜 ' + (p.pseudo || 'Anonyme');
+
+    const date = document.createElement('span');
+    date.className = 'post-date';
+    if (p.created_at) {
+      const d = new Date(p.created_at);
+      date.textContent = d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    }
+
+    header.append(author, date);
+
+    const lines = (p.message || '').split('\n');
+    if (lines.length > 1 && lines[0].startsWith('📌 ')) {
+      const title = document.createElement('h3');
+      title.className = 'post-title';
+      title.textContent = lines[0].replace('📌 ', '');
+      const body = document.createElement('p');
+      body.textContent = lines.slice(1).join('\n');
+      card.append(header, title, body);
+    } else {
+      const body = document.createElement('p');
+      body.textContent = p.message;
+      card.append(header, body);
+    }
+
+    $('feed').append(card);
+  });
 }
-</script>
-</body>
-  </html>
+
+async function addPost(titleId, textId) {
+  const titleVal = $(titleId).value.trim();
+  const textVal = $(textId).value.trim();
+  if (!textVal) { alert('Écris quelque chose !'); return; }
+
+  const fullMessage = titleVal ? ('📌 ' + titleVal + '\n' + textVal) : textVal;
+  const pseudo = getSavedName();
+
+  const { error } = await db
+    .from('posts')
+    .insert([{ pseudo: pseudo, message: fullMessage }]);
+
+  if (error) {
   
